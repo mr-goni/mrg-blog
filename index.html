@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field Notes — Md Usman Goni</title>
+<style>
+:root{--ink:#20352d;--muted:#738078;--paper:#f7f5ef;--card:#fffefa;--green:#315d49;--lime:#c5d79b;--orange:#e7935d;--line:#e6e4dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+button,input{font:inherit}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:auto;padding:0 28px}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-family:Arial,sans-serif}
+.brand{font-size:19px;font-weight:700;letter-spacing:-.04em}
+.brand span{color:var(--green)}
+.navlinks{display:flex;gap:28px;color:#637168;font-size:13px}
+.navlinks a:hover{color:var(--green)}
+.hero{padding:75px 0 62px;display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+.kicker,.eyebrow{font:700 11px/1.4 Arial,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--green)}
+h1{font-size:clamp(48px,7vw,82px);letter-spacing:-.065em;line-height:.98;margin:17px 0 20px;font-weight:500}
+h1 em{font-weight:400;color:var(--green)}
+.intro{max-width:570px;font-size:19px;line-height:1.55;color:#5a665e;margin:0}
+.hero-art{height:290px;border-radius:48% 48% 8px 8px;background:#dce6d2;position:relative;overflow:hidden}
+.sun{position:absolute;width:92px;height:92px;border-radius:50%;background:#f0bb79;right:22%;top:42px}
+.hill{position:absolute;bottom:-70px;width:120%;height:210px;border-radius:50% 50% 0 0}
+.hill.one{background:#9db98d;left:-15%;transform:rotate(-8deg)}
+.hill.two{background:#527960;left:25%;bottom:-105px;transform:rotate(9deg)}
+.stamp{position:absolute;left:20px;top:22px;background:#fffefa;border-radius:99px;padding:9px 14px;font:11px Arial,sans-serif;color:var(--green);letter-spacing:.08em}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:Arial,sans-serif}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid transparent;color:#6e786f;background:transparent;border-radius:99px;padding:8px 13px;font-size:12px;cursor:pointer}
+.filter.active,.filter:hover{background:var(--green);color:white}
+.search{border:1px solid var(--line);background:var(--card);padding:10px 14px;border-radius:99px;width:210px;font-size:12px;outline:none}
+.search:focus{border-color:var(--green)}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:37px 0 19px}
+.section-head h2{font-size:30px;letter-spacing:-.04em;font-weight:500;margin:0}
+.count{font:12px Arial,sans-serif;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:23px;min-height:258px;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #20352d12}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:21px}
+.tag{font:700 10px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--green);background:#edf2e8;padding:7px 9px;border-radius:99px}
+.readtime{font:11px Arial,sans-serif;color:#929990}
+.card h3{font-size:23px;line-height:1.16;letter-spacing:-.035em;margin:0 0 11px;font-weight:500}
+.card p{font-size:14px;color:#69756d;line-height:1.55;margin:0 0 23px}
+.card-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font:11px Arial,sans-serif;color:#879087}
+.arrow{font-size:19px;color:var(--green)}
+.about{margin:70px 0 55px;background:var(--green);color:#f7f5ef;border-radius:10px;padding:38px 42px;display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:center}
+.about .eyebrow{color:var(--lime)}
+.about h2{font-size:34px;line-height:1.08;letter-spacing:-.04em;font-weight:500;margin:10px 0}
+.about p{color:#d9e2d9;margin:0;font-size:16px;max-width:610px}
+.about .signature{font:italic 16px Georgia,serif;color:var(--lime);margin-top:17px}
+footer{border-top:1px solid var(--line);padding:24px 0 35px;color:#879087;font:12px Arial,sans-serif;display:flex;justify-content:space-between}
+.modal{position:fixed;inset:0;background:#15251dd9;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal.open{display:flex}
+.dialog{background:var(--card);border-radius:12px;max-width:650px;width:100%;padding:38px;position:relative;max-height:85vh;overflow:auto}
+.close{position:absolute;right:17px;top:14px;border:0;background:transparent;font-size:25px;cursor:pointer;color:#68756b}
+.dialog h2{font-size:38px;line-height:1.08;letter-spacing:-.045em;font-weight:500;margin:14px 0}
+.dialog p{color:#5c685f}
+.dialog .placeholder{border-left:3px solid var(--orange);padding:10px 15px;color:#788178;font-style:italic;background:#faf5ed}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:9px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:53px 0 40px}.hero-art{height:220px}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr;padding:30px}}
+@media(max-width:560px){.wrap{padding:0 18px}.navlinks{gap:13px}.navlinks a:nth-child(2){display:none}.toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.grid{grid-template-columns:1fr}.card{min-height:220px}.about{margin:48px 0 35px}footer{gap:12px;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#">field<span>notes</span>.</a>
+    <div class="navlinks">
+      <a href="#writing">Writing</a>
+      <a href="#about">About</a>
+      <a href="mailto:hello@example.com">Contact ↗</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="kicker">A personal journal by Md Usman Goni</div>
+      <h1>Curious about<br><em>what comes next.</em></h1>
+      <p class="intro">Notes on technology, learning, and the many paths that connect a life between Bangladesh and the wider world.</p>
+    </div>
+    <div class="hero-art" aria-label="Illustration of a sun over green hills">
+      <span class="stamp">IDEAS IN PROGRESS · EST. 2026</span>
+      <div class="sun"></div><div class="hill one"></div><div class="hill two"></div>
+    </div>
+  </header>
+
+  <section id="writing">
+    <div class="toolbar">
+      <div class="filters" aria-label="Filter posts">
+        <button class="filter active" data-category="All">All notes</button>
+        <button class="filter" data-category="Technology">Technology</button>
+        <button class="filter" data-category="Learning">Learning</button>
+        <button class="filter" data-category="Perspective">Perspective</button>
+        <button class="filter" data-category="Everyday">Everyday</button>
+      </div>
+      <input class="search" id="search" type="search" placeholder="Search the notes…" aria-label="Search posts">
+    </div>
+    <div class="section-head">
+      <h2>Latest notes</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="about" id="about">
+    <div>
+      <div class="eyebrow">A little about this space</div>
+      <h2>Learning out loud,<br>one note at a time.</h2>
+      <div class="signature">— Usman</div>
+    </div>
+    <p>I’m studying Computer Information Systems, with a focus on cybersecurity. This blog is a place to make sense of what I’m learning—from cloud and digital safety to graduate study, everyday questions, and the small discoveries that are worth sharing.</p>
+  </section>
+
+  <footer>
+    <span>© 2026 Md Usman Goni · Field Notes</span>
+    <span>Made for curiosity, wherever it leads.</span>
+  </footer>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+  <article class="dialog">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div class="eyebrow" id="dialog-category"></div>
+    <h2 id="dialog-title"></h2>
+    <div class="readtime" id="dialog-meta"></div>
+    <p id="dialog-body"></p>
+    <p class="placeholder">This is a starter draft. Personalize it with your own story, examples, and voice before publishing.</p>
+  </article>
+</div>
+
+<script>
+const posts=[
+ {category:"Technology",title:"Cybersecurity starts with everyday habits",excerpt:"A practical look at the small choices that make accounts, devices, and online routines safer.",date:"DEC 08, 2026",time:"4 min read",body:"Cybersecurity can sound like a job for specialists, but many useful protections begin with ordinary habits. Use a unique password for each important account, turn on multi-factor authentication, install updates, and pause before opening an unexpected link. These steps do not remove every risk. They do make common attacks harder and give you more time to notice when something feels wrong. A good security routine should be simple enough to keep."},
+ {category:"Learning",title:"What a cloud networking project can teach you",excerpt:"From a public subnet to monitoring and backups: connecting the pieces makes the concepts stick.",date:"DEC 06, 2026",time:"5 min read",body:"Cloud services become easier to understand when you build a small system and follow how its parts work together. A virtual network, a Linux server, access rules, a web service, monitoring, and backups each solve a different problem. Writing down the choices matters too: what needs to be reachable, what should stay private, and how would you recover if a server failed? A modest project can become a strong learning tool when you explain the design clearly."},
+ {category:"Perspective",title:"Choosing a graduate program with care",excerpt:"Funding, fit, deadlines, and research interests belong in the same conversation.",date:"DEC 02, 2026",time:"6 min read",body:"Graduate applications are easier to manage when you compare more than university names. Look at the courses and research areas, the funding model, international eligibility, total costs, and the actual application timeline. Then keep a record of the official source behind each important detail. A program that fits your interests and finances is more useful than a famous option that does not match your goals. Plans change; a well-organized shortlist makes it easier to adapt."},
+ {category:"Everyday",title:"A taste of home, made in a new place",excerpt:"Food carries memory—and learning a recipe is one way to keep a connection close.",date:"NOV 28, 2026",time:"3 min read",body:"A familiar meal can make an unfamiliar week feel a little more grounded. Cooking is also a way to learn by doing: prepare the ingredients, taste as you go, and adjust the seasoning to your own preference. Recipes travel, change, and gather new details along the way. The version you make in a new place can still feel connected to home, even when the kitchen, ingredients, or routine are different."},
+ {category:"Technology",title:"Why DNS matters when you open a website",excerpt:"A plain-language introduction to the system that helps names find their way to servers.",date:"NOV 21, 2026",time:"4 min read",body:"People remember website names more easily than numeric network addresses. The Domain Name System, or DNS, helps translate a domain name into information that computers can use to connect. That makes DNS a useful part of the internet's everyday plumbing—and an important topic when learning how networks and web services fit together. Understanding the basics can make server setup and troubleshooting feel less mysterious."},
+ {category:"Learning",title:"Keep a project journal while you learn",excerpt:"A few notes after each session can turn a confusing setup into knowledge you can reuse.",date:"NOV 14, 2026",time:"3 min read",body:"When a technical project takes several sessions, it is easy to forget what you tried and why. A short project journal helps: note the goal, what changed, what worked, what failed, and what you will do next. Include commands or settings only when they help you repeat or explain a step. Later, those notes can become a clear report, a presentation, or a useful reminder to your future self."}
+];
+let active="All";
+const grid=document.getElementById("grid"),search=document.getElementById("search"),count=document.getElementById("count");
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const shown=posts.map((p,i)=>({...p,i})).filter(p=>(active==="All"||p.category===active)&&(!q||(p.title+" "+p.excerpt+" "+p.category).toLowerCase().includes(q)));
+ count.textContent=shown.length+" "+(shown.length===1?"note":"notes");
+ grid.innerHTML=shown.length?shown.map(p=>`<article class="card" tabindex="0" role="button" data-index="${p.i}" aria-label="Read: ${p.title}">
+  <div class="card-top"><span class="tag">${p.category}</span><span class="readtime">${p.time}</span></div>
+  <h3>${p.title}</h3><p>${p.excerpt}</p>
+  <div class="card-foot"><span>${p.date}</span><span class="arrow">↗</span></div>
+ </article>`).join(""):'<div class="empty">No notes match that search. Try another word or topic.</div>';
+ grid.querySelectorAll(".card").forEach(card=>{
+   const open=()=>showPost(Number(card.dataset.index));
+   card.addEventListener("click",open);
+   card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});
+ });
+}
+function showPost(i){
+ const p=posts[i];
+ document.getElementById("dialog-category").textContent=p.category;
+ document.getElementById("dialog-title").textContent=p.title;
+ document.getElementById("dialog-meta").textContent=p.date+" · "+p.time;
+ document.getElementById("dialog-body").textContent=p.body;
+ document.getElementById("modal").classList.add("open");
+ document.getElementById("close").focus();
+}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelector(".filter.active").classList.remove("active");
+ b.classList.add("active");active=b.dataset.category;render();
+}));
+search.addEventListener("input",render);
+document.getElementById("close").addEventListener("click",()=>document.getElementById("modal").classList.remove("open"));
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("open")});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("modal").classList.remove("open")});
+render();
+</script>
+</body>
+</html>
